@@ -70,13 +70,17 @@ test("matches card filenames and main viewer images", () => {
   assert.equal(CARD_FILENAME_REGEX.test("M4-001.webp"), true);
   assert.equal(CARD_FILENAME_REGEX.test("MTK-018.png"), true);
   assert.equal(CARD_FILENAME_REGEX.test("M6a-PSY.jpg"), true);
+  assert.equal(CARD_FILENAME_REGEX.test("PSY.webp"), true);
   assert.equal(CARD_FILENAME_REGEX.test("001.webp"), false);
   assert.equal(CARD_FILENAME_REGEX.test("M4-XYZ.webp"), false);
+  assert.equal(CARD_FILENAME_REGEX.test("XYZ.webp"), false);
 
   assert.equal(MAIN_IMAGE_REGEX.test("M4-001.webp"), true);
   assert.equal(MAIN_IMAGE_REGEX.test("M6a-PSY.webp"), true);
+  assert.equal(MAIN_IMAGE_REGEX.test("PSY.webp"), true);
   assert.equal(MAIN_IMAGE_REGEX.test("MTK-018.png"), false);
   assert.equal(MAIN_IMAGE_REGEX.test("001.webp"), false);
+  assert.equal(MAIN_IMAGE_REGEX.test("XYZ.webp"), false);
 });
 
 test("exports compiled Ajv validators for all schemas", () => {

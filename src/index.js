@@ -24,7 +24,8 @@ export const ENERGY_CODE_SET = new Set(ENERGY_CODES);
 export const SET_CODE_REGEX = /^[A-Za-z0-9]{2,6}$/;
 export const NUMERIC_CARD_REGEX = /^\d{3}$/;
 
-const CARD_BASENAME_PATTERN = `[A-Za-z0-9]{2,6}-(\\d{3}|${ENERGY_CODES.join("|")})`;
+const ENERGY_CODE_PATTERN = ENERGY_CODES.join("|");
+const CARD_BASENAME_PATTERN = `(?:[A-Za-z0-9]{2,6}-(?:\\d{3}|${ENERGY_CODE_PATTERN})|${ENERGY_CODE_PATTERN})`;
 
 // from download filenames
 export const CARD_FILENAME_REGEX = new RegExp(`^${CARD_BASENAME_PATTERN}\\.[^.]+$`);
