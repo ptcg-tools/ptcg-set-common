@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTCG Set Renamer Report",
+  "description": "Schema for renamer-report.json written by ptcg-set-renamer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "createdAt", "files"],
+  "properties": {
+    "version": {
+      "description": "Renamer report format version.",
+      "type": "integer",
+      "const": 1
+    },
+    "createdAt": {
+      "description": "ISO 8601 timestamp when the report was created.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "files": {
+      "description": "Per-file extraction and rename results, sorted by originalFile.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fileReportEntry"
+      }
+    }
+  },
+  "$defs": {
+    "fileReportEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originalFile",
+        "renamedTo",
+        "set_code",
+        "card_number",
+        "crop_box",
+        "rotation_deg",
+        "confidence",
+        "needs_review"
+      ],
+      "properties": {
+        "originalFile": {
+          "description": "Image filename before renaming.",
+          "type": "string",
+          "minLength": 1
+        },
+        "renamedTo": {
+          "description": "Target filename after renaming, or null when not renamed.",
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
+        "set_code": {
+          "description": "Extracted set code (for example M4, M6a, MBD), or an empty string when skipped/unavailable. Normally matches ^[A-Za-z0-9]{2,6}$ when needs_review is false.",
+          "type": "string"
+        },
+        "card_number": {
+          "description": "Extracted card number (three digits or an energy code such as GRA/FIR/WAT/LIG/PSY/FIG/DAR/MET), or an empty string when skipped/unavailable.",
+          "type": "string"
+        },
+        "crop_box": {
+          "$ref": "#/$defs/cropBox"
+        },
+        "rotation_deg": {
+          "description": "Clockwise rotation applied while extracting fields.",
+          "type": "integer",
+          "enum": [0, 90, 180, 270]
+        },
+        "confidence": {
+          "description": "Extraction confidence clamped to the range 0..1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "needs_review": {
+          "description": "Whether the entry requires manual review before renaming.",
+          "type": "boolean"
+        }
+      }
+    },
+    "cropBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0 },
+        "y": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 0 },
+        "height": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTCG Set Download Report",
+  "description": "Schema for download-report.json written by ptcg-set-downloader.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "createdAt", "total", "downloaded", "errors"],
+  "properties": {
+    "version": {
+      "description": "Download report format version.",
+      "type": "integer",
+      "const": 1
+    },
+    "createdAt": {
+      "description": "ISO 8601 timestamp when the report was created.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "total": {
+      "description": "Total card count reported by the catalog summary.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "downloaded": {
+      "description": "Number of card images downloaded successfully.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "errors": {
+      "description": "Errors encountered while fetching catalog pages or downloading images.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reportError"
+      }
+    }
+  },
+  "$defs": {
+    "reportError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "error"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

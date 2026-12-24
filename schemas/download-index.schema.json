@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PTCG Set Download Index",
+  "description": "Schema for download-index.json written by ptcg-set-downloader.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "url", "createdAt", "cards"],
+  "properties": {
+    "version": {
+      "description": "Download index format version.",
+      "type": "integer",
+      "const": 1
+    },
+    "url": {
+      "description": "Catalog URL used for the download.",
+      "type": "string",
+      "format": "uri"
+    },
+    "createdAt": {
+      "description": "ISO 8601 timestamp when the index was created.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "cards": {
+      "description": "Card detail and image URLs in catalog order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cardEntry"
+      }
+    }
+  },
+  "$defs": {
+    "cardEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detailsUrl", "imageUrl"],
+      "properties": {
+        "detailsUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

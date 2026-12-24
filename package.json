@@ -1,0 +1,46 @@
+{
+  "name": "@leesei/ptcg-set-common",
+  "version": "1.0.0",
+  "description": "Shared constants, types, validators, and JSON Schemas for Pokemon TCG set tooling (downloader, renamer, viewer).",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./validators": {
+      "types": "./src/validators.d.ts",
+      "default": "./src/validators.js"
+    },
+    "./schemas/*": "./schemas/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "pokemon",
+    "ptcg",
+    "tcg",
+    "json-schema",
+    "schema"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
